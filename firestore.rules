@@ -1,0 +1,249 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+          request.auth.token.email == 'ahmedayman77707770@gmail.com'
+        );
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'governorate', 'createdAt', 'updatedAt']) &&
+        data.uid is string &&
+        isValidId(data.uid) &&
+        data.displayName is string &&
+        data.displayName.size() >= 1 &&
+        data.displayName.size() <= 100 &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 160 &&
+        data.role in ['buyer', 'supplier'] &&
+        (!('governorate' in data) || (data.governorate is string && data.governorate.size() <= 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogProduct(data) {
+      return data.keys().hasAll([
+          'sku', 'name', 'category', 'description', 'supplierName',
+          'governorate', 'priceEgp', 'moq', 'unit', 'leadTimeDays',
+          'inStock', 'isPublished', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sku', 'name', 'category', 'description', 'supplierName',
+          'governorate', 'priceEgp', 'moq', 'unit', 'leadTimeDays',
+          'inStock', 'isPublished', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.sku is string && data.sku.size() >= 2 && data.sku.size() <= 40 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 140 &&
+        data.category in ['devices', 'consumables', 'surgical', 'furniture', 'dental'] &&
+        data.description is string && data.description.size() >= 4 && data.description.size() <= 600 &&
+        data.supplierName is string && data.supplierName.size() >= 2 && data.supplierName.size() <= 120 &&
+        data.governorate is string && data.governorate.size() >= 2 && data.governorate.size() <= 60 &&
+        data.priceEgp is number && data.priceEgp > 0 && data.priceEgp <= 5000000 &&
+        data.moq is int && data.moq >= 1 && data.moq <= 100000 &&
+        data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 40 &&
+        data.leadTimeDays is int && data.leadTimeDays >= 1 && data.leadTimeDays <= 90 &&
+        data.inStock is bool &&
+        data.isPublished is bool &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSupplierApplication(data) {
+      return data.keys().hasAll([
+          'businessName', 'contactName', 'phone', 'governorate',
+          'businessType', 'status', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'businessName', 'contactName', 'phone', 'governorate',
+          'businessType', 'notes', 'status', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.businessName is string && data.businessName.size() >= 2 && data.businessName.size() <= 140 &&
+        data.contactName is string && data.contactName.size() >= 2 && data.contactName.size() <= 100 &&
+        data.phone is string && data.phone.matches('^01[0125][0-9]{8}$') &&
+        data.governorate is string && data.governorate.size() >= 2 && data.governorate.size() <= 60 &&
+        data.businessType in ['تاجر مستلزمات طبية', 'مورد أو موزع', 'مصنع', 'مستورد أو وكيل'] &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRfqRequest(data) {
+      return data.keys().hasAll([
+          'buyerName', 'buyerPhone', 'facilityName', 'governorate',
+          'items', 'estimatedTotalEgp', 'status', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'buyerName', 'buyerPhone', 'facilityName', 'governorate',
+          'notes', 'items', 'estimatedTotalEgp', 'status', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.buyerName is string && data.buyerName.size() >= 2 && data.buyerName.size() <= 100 &&
+        data.buyerPhone is string && data.buyerPhone.matches('^01[0125][0-9]{8}$') &&
+        data.facilityName is string && data.facilityName.size() >= 2 && data.facilityName.size() <= 140 &&
+        data.governorate is string && data.governorate.size() >= 2 && data.governorate.size() <= 60 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.items is list &&
+        data.items.size() >= 1 &&
+        data.items.size() <= 25 &&
+        data.items[0] is map &&
+        data.items[0].keys().hasAll(['productId', 'productName', 'supplierName', 'quantity', 'unitPriceEgp']) &&
+        data.estimatedTotalEgp is number && data.estimatedTotalEgp > 0 && data.estimatedTotalEgp <= 50000000 &&
+        data.status in ['submitted', 'quoted', 'confirmed', 'cancelled'] &&
+        data.ownerId is string && isValidId(data.ownerId) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow write: if false;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        userId == request.auth.uid &&
+        isValidUser(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            request.auth.uid == userId &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'governorate', 'updatedAt'])
+          )
+        );
+    }
+
+    match /catalog_products/{productId} {
+      allow get: if isValidId(productId) && (
+        existing().isPublished == true ||
+        (isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin()))
+      );
+      allow list: if resource.data.isPublished == true ||
+        (isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin()));
+      allow create: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidCatalogProduct(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidCatalogProduct(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'category', 'description', 'priceEgp', 'moq',
+              'unit', 'leadTimeDays', 'inStock', 'isPublished', 'governorate', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() &&
+        isValidId(productId) &&
+        (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /supplier_applications/{applicationId} {
+      allow get: if isSignedIn() && isValidId(applicationId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(applicationId) &&
+        isValidSupplierApplication(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(applicationId) &&
+        isValidSupplierApplication(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            existing().status == 'pending' &&
+            incoming().status == 'pending' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'businessName', 'contactName', 'phone', 'governorate', 'businessType', 'notes', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isVerifiedUser() &&
+        isValidId(applicationId) &&
+        (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /rfq_requests/{rfqId} {
+      allow get: if isSignedIn() && isValidId(rfqId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(rfqId) &&
+        isValidRfqRequest(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'submitted' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(rfqId) &&
+        isValidRfqRequest(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            existing().status == 'submitted' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedUser() &&
+        isValidId(rfqId) && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && existing().status in ['submitted', 'cancelled'])
+        );
+    }
+  }
+}

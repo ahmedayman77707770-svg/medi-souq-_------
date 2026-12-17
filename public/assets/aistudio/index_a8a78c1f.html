@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MEDI SOUQ - نموذج أولي لسوق المستلزمات الطبية المصري">
+  <title>MEDI SOUQ | السوق الطبي المصري</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner">نسخة تجريبية — المنتجات والموردون والأسعار المعروضة بيانات توضيحية وليست عروض بيع حقيقية</div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">＋</span><span>MEDI <b>SOUQ</b><small>السوق الطبي المصري</small></span></a>
+    <nav><a href="#categories">الأقسام</a><a href="#how">كيف تعمل المنصة؟</a><a href="#supplier">للموردين</a></nav>
+    <button class="outline-btn" id="supplierTop">انضم كمورد</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">سوق واحد • موردون متعددون</span>
+        <h1>كل احتياجاتك الطبية<br><em>في مكان واحد</em></h1>
+        <p>ابحث عن المستلزمات والأجهزة الطبية، واكتشف الموردين وقارن العروض — من القصر العيني إلى جميع محافظات مصر.</p>
+        <div class="searchbox">
+          <span>⌕</span><input id="searchInput" type="search" placeholder="ابحث عن منتج طبي أو قسم..." aria-label="ابحث عن منتج">
+          <button id="searchBtn">ابحث</button>
+        </div>
+        <div class="hero-tags"><span>✓ موردون موثّقون عند الإطلاق</span><span>✓ مقارنة عروض</span><span>✓ تواصل مباشر</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="medical-card card-one"><span class="medical-icon">✚</span><div><b>مستلزمات طبية</b><small>كل ما تحتاجه في مكان واحد</small></div></div>
+        <div class="medical-card card-two"><span class="medical-icon blue">⌕</span><div><b>قارن العروض</b><small>اختر المورد المناسب</small></div></div>
+        <div class="cross-large">✚</div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><b>منصة واحدة</b><span>للبحث عن الموردين</span></div>
+      <div><b>كل المحافظات</b><span>هدف التوسع في مصر</span></div>
+      <div><b>مقارنة أسهل</b><span>للأسعار والتوافر</span></div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading"><div><span class="eyebrow">تصفح السوق</span><h2>الأقسام الرئيسية</h2></div><p>اختر القسم للوصول إلى المنتجات التجريبية.</p></div>
+      <div class="category-grid" id="categoryGrid">
+        <button class="category active" data-category="all"><span>▦</span><b>كل المنتجات</b><small>تصفح السوق</small></button>
+        <button class="category" data-category="consumables"><span>＋</span><b>المستهلكات الطبية</b><small>شاش وكمامات وغيرها</small></button>
+        <button class="category" data-category="devices"><span>◉</span><b>الأجهزة الطبية</b><small>قياس وتشخيص</small></button>
+        <button class="category" data-category="surgical"><span>⚕</span><b>الأدوات الجراحية</b><small>أدوات وتجهيزات</small></button>
+        <button class="category" data-category="furniture"><span>▤</span><b>تجهيزات طبية</b><small>أثاث ومعدات</small></button>
+        <button class="category" data-category="dental"><span>✧</span><b>مستلزمات الأسنان</b><small>عيادات الأسنان</small></button>
+      </div>
+    </section>
+
+    <section class="section products-section">
+      <div class="section-heading"><div><span class="eyebrow">اكتشف المنتجات</span><h2>منتجات للعرض التجريبي</h2></div><span class="demo-label">بيانات افتراضية</span></div>
+      <div class="filter-row"><span id="resultCount">6 منتجات تجريبية</span><button id="clearFilter">عرض الكل</button></div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>
+    </section>
+
+    <section class="supplier-cta" id="supplier">
+      <div><span class="eyebrow light">هل أنت مورد أو تاجر؟</span><h2>اعرض منتجاتك أمام عملاء من جميع أنحاء مصر</h2><p>ابدأ بتسجيل اهتمامك. سنتواصل معك لجمع بيانات النشاط والتحقق من المستندات قبل تفعيل المتجر.</p></div>
+      <button class="white-btn" id="supplierMain">سجّل اهتمامك كمورد ←</button>
+    </section>
+
+    <section class="section how" id="how">
+      <div class="section-heading"><div><span class="eyebrow">ببساطة</span><h2>كيف تعمل MEDI SOUQ؟</h2></div></div>
+      <div class="steps">
+        <div><i>١</i><b>ابحث عن المنتج</b><p>اكتب اسم المنتج أو تصفح الأقسام.</p></div>
+        <div><i>٢</i><b>قارن الموردين</b><p>راجع السعر والتوافر ومعلومات المورد بعد التحقق.</p></div>
+        <div><i>٣</i><b>اطلب مباشرة</b><p>تواصل مع المورد واتفق على تفاصيل الطلب والتوصيل.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">＋</span><span>MEDI <b>SOUQ</b><small>السوق الطبي المصري</small></span></a><p>نموذج أولي قيد التطوير. لا تتم أي عملية بيع أو دفع من خلال هذه النسخة.</p><small>© MEDI SOUQ — Prototype</small></footer>
+
+  <dialog id="supplierDialog">
+    <form method="dialog" id="supplierForm">
+      <button class="close" aria-label="إغلاق">×</button>
+      <span class="eyebrow">انضم إلى السوق</span><h2>تسجيل اهتمام مورد</h2>
+      <p class="dialog-note">هذا نموذج تجريبي لحفظ اهتمامك على جهازك فقط. لا يرسل البيانات إلى خادم.</p>
+      <label>اسم النشاط التجاري<input name="business" required placeholder="اسم المحل أو الشركة"></label>
+      <label>اسم مسؤول التواصل<input name="contact" required placeholder="الاسم"></label>
+      <label>رقم الهاتف<input name="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label>المحافظة<select name="governorate" required><option value="">اختر المحافظة</option><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>أسوان</option><option>أخرى</option></select></label>
+      <label>نوع النشاط<select name="type" required><option value="">اختر النشاط</option><option>تاجر مستلزمات طبية</option><option>مورد أو موزع</option><option>مصنع</option><option>مستورد أو وكيل</option></select></label>
+      <button class="primary-btn submit-btn" type="submit">حفظ بيانات تجريبية</button>
+      <div id="formMessage" class="form-message" role="status"></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
