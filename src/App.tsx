@@ -55,7 +55,15 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
-export default function App() {
+interface AppProps {
+  hideHeader?: boolean;
+  hideFooter?: boolean;
+}
+
+export default function App({
+  hideHeader = false,
+  hideFooter = false,
+}: AppProps = {}) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
 
@@ -344,12 +352,18 @@ export default function App() {
   };
 
   return (
-    <div dir="rtl" className="min-h-screen flex flex-col bg-[#FAFDFC] text-[#102C46]">
-      <Header
-        basketCount={basketItems.length}
-        onOpenBasket={() => setBasketOpen(true)}
-        onOpenWorkspace={() => setWorkspaceModal({ open: true, tab: 'rfqs' })}
-      />
+    <div
+      dir="rtl"
+      lang="ar"
+      className="medi-souq-app min-h-screen flex flex-col bg-[#FAFDFC] text-[#102C46]"
+    >
+      {!hideHeader && (
+        <Header
+          basketCount={basketItems.length}
+          onOpenBasket={() => setBasketOpen(true)}
+          onOpenWorkspace={() => setWorkspaceModal({ open: true, tab: 'rfqs' })}
+        />
+      )}
 
       <main className="flex-1">
         <HeroSection
@@ -383,6 +397,9 @@ export default function App() {
           onOpenWorkspace={() =>
             setWorkspaceModal({ open: true, tab: 'rfqs' })
           }
+          showInlineBasket={hideHeader}
+          basketCount={basketItems.length}
+          onOpenBasket={() => setBasketOpen(true)}
         />
 
         <HowAndCtaSection
@@ -390,10 +407,12 @@ export default function App() {
         />
       </main>
 
-      <Footer
-        onOpenSupplierModal={() => setSupplierModalOpen(true)}
-        onOpenWorkspace={() => setWorkspaceModal({ open: true, tab: 'rfqs' })}
-      />
+      {!hideFooter && (
+        <Footer
+          onOpenSupplierModal={() => setSupplierModalOpen(true)}
+          onOpenWorkspace={() => setWorkspaceModal({ open: true, tab: 'rfqs' })}
+        />
+      )}
 
       {toastMessage && (
         <div

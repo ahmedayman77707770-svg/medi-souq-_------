@@ -1,7 +1,9 @@
 import type { MarketplaceProduct } from '../types/marketplace';
+import { resolveAssetUrl } from '../utils/assets';
 
-export const HERO_IMAGE_PATH =
-  '/src/assets/images/hero_medical_marketplace_1797531355411.jpg';
+export const HERO_IMAGE_PATH = resolveAssetUrl(
+  'src/assets/images/hero_medical_marketplace_1797531355411.jpg',
+);
 
 export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
   {
@@ -13,7 +15,7 @@ export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
     description:
       'جهاز قياس ضغط أوتوماتيكي بشاشة رقمية عالية الوضوح، مناسب للعيادات والاستخدام المنزلي مع كف قياس قابل للتعديل.',
     specs: ['ذاكرة حتى 120 قراءة', 'كف ذراع 22–42 سم', 'ضمان محلي سنتان'],
-    imageUrl: '/src/assets/images/product_bp_monitor_1797531356261.jpg',
+    imageUrl: resolveAssetUrl('src/assets/images/product_bp_monitor_1797531356261.jpg'),
     fallbackKind: 'device',
     offers: [
       {
@@ -60,7 +62,7 @@ export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
     description:
       'ترمومتر طبي لاسلكي لقياس الحرارة دون تلامس خلال ثانية واحدة مع تنبيه حراري وشاشة خلفية مضيئة.',
     specs: ['قياس بدون تلامس 3–5 سم', 'دقة ±0.2 درجة مئوية', 'ذاكرة 32 قراءة'],
-    imageUrl: '/src/assets/images/product_thermometer_1797531355663.jpg',
+    imageUrl: resolveAssetUrl('src/assets/images/product_thermometer_1797531355663.jpg'),
     fallbackKind: 'thermometer',
     offers: [
       {
@@ -96,7 +98,7 @@ export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
     description:
       'عبوة 100 قفاز فحص نتريل أزرق عالي التحمل، خالٍ من اللاتكس والبودرة، مناسب للفحص السريري والمعامل.',
     specs: ['100 قفاز بالعبوة', 'مقاسات S / M / L', 'مطابق لمواصفات ISO'],
-    imageUrl: '/src/assets/images/product_nitrile_gloves_1797531358015.jpg',
+    imageUrl: resolveAssetUrl('src/assets/images/product_nitrile_gloves_1797531358015.jpg'),
     fallbackKind: 'gloves',
     offers: [
       {
@@ -178,7 +180,7 @@ export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
     description:
       'طقم أدوات جراحية متكامل من الفولاذ المقاوم للصدأ القابل للتعقيم بالبخار، مزود بصينية تثبيت معدنية.',
     specs: ['استانلس ألماني 316L', 'قابل للتعقيم بالأوتوكلاف', 'صينية تعقيم مرفقة'],
-    imageUrl: '/src/assets/images/product_surgical_kit_1797531355599.jpg',
+    imageUrl: resolveAssetUrl('src/assets/images/product_surgical_kit_1797531355599.jpg'),
     fallbackKind: 'surgical',
     offers: [
       {
@@ -214,7 +216,7 @@ export const SEED_CATALOG_PRODUCTS: MarketplaceProduct[] = [
     description:
       'كرسي متحرك خفيف الوزن بهيكل ألمنيوم متين، مساند ذراع مبطنة وفرامل أمان مزدوجة للمستشفيات والرعاية المنزلية.',
     specs: ['هيكل ألمنيوم 12 كجم', 'تحمل وزن حتى 120 كجم', 'عجلات صلبة مانعة للانزلاق'],
-    imageUrl: '/src/assets/images/product_wheelchair_1797531356082.jpg',
+    imageUrl: resolveAssetUrl('src/assets/images/product_wheelchair_1797531356082.jpg'),
     fallbackKind: 'furniture',
     offers: [
       {

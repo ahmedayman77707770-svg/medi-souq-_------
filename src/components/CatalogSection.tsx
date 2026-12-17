@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Plus, UserCheck, LogIn } from 'lucide-react';
+import { ArrowLeft, LogIn, Plus, ShoppingBag, UserCheck } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { CategoryId, MarketplaceProduct, SortOption } from '../types/marketplace';
 import { EGYPT_GOVERNORATES, formatEgp, getBestOffer } from '../utils/marketplace';
@@ -30,6 +30,9 @@ interface CatalogSectionProps {
   onSignIn: () => void;
   onOpenAddProduct: () => void;
   onOpenWorkspace: () => void;
+  showInlineBasket?: boolean;
+  basketCount?: number;
+  onOpenBasket?: () => void;
 }
 
 export const CatalogSection: React.FC<CatalogSectionProps> = ({
@@ -48,6 +51,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   onSignIn,
   onOpenAddProduct,
   onOpenWorkspace,
+  showInlineBasket = false,
+  basketCount = 0,
+  onOpenBasket,
 }) => {
   const hasActiveFilter =
     activeCategory !== 'all' ||
@@ -69,6 +75,16 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {showInlineBasket && onOpenBasket && (
+              <button
+                type="button"
+                onClick={onOpenBasket}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#0C9B91] text-white text-xs font-bold hover:bg-[#0A847B] transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                <span>سلة الأسعار ({basketCount})</span>
+              </button>
+            )}
             {user ? (
               <>
                 <button
